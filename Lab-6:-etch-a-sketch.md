@@ -101,7 +101,7 @@ void loop() {
     int buttonState2 = digitalRead(buttonPin2);
 
     if (buttonState2 == HIGH) {
-      Serial.println(String("ChangeColor"));
+      Serial.println(String("changecolor"));
     }
 
     if (buttonState1 == HIGH) { //If button is pressed, reset
@@ -205,6 +205,14 @@ var firstMessage=true;    // What the first message, to start on the first value
       firstMessage=true;
       ctx.clear();
     });
+
+    socket.on('changecolor', function() { 
+      var r = Math.floor(Math.random() * 256); 
+      var g = Math.floor(Math.random() * 256); 
+      var b = Math.floor(Math.random() * 256); 
+      var rgb = '#' + r.toString(16) + g.toString(16) + b.toString(16);
+
+      COLOUR = rgb; // generates random color when button is pressed https://stackoverflow.com/questions/23095637/how-do-you-do-a-random-rbg-in-javascript
 
     socket.on('new-pos', function(newPosition) { // handling new sensor values
 
