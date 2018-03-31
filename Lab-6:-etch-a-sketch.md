@@ -69,8 +69,8 @@ Data only needs to be sent when there is a change in the data, so when a drawing
 
 Arduino Code
 ```
-const int sensorPinX = A1; // x axis
-const int sensorPinY = A3; // y axis
+const int sensorPinX = A2; // x axis
+const int sensorPinY = A4; // y axis
 const int buttonPin1 = 2; //clear button
 const int buttonPin2 = 4; // color change button
 
@@ -97,11 +97,13 @@ void setup() {
 void loop() {
   if (millis() >= targetTime) {
 
+    targetTime = millis() + interval;
+
     int buttonState1 = digitalRead(buttonPin1);
     int buttonState2 = digitalRead(buttonPin2);
 
     if (buttonState2 == HIGH) {
-      Serial.println(String("changecolor"));
+      Serial.println(String("cch"));
     }
 
     if (buttonState1 == HIGH) { //If button is pressed, reset
@@ -117,16 +119,18 @@ void loop() {
         x = x_axis;
         y = y_axis;
         
-        String data = String(x_axis) + String(",") + String(y_axis);
-        Serial.println(data);
+        String newdata = String(x_axis) + String(",") + String(y_axis);
+        Serial.println(newdata);
 
-        targetTime = millis() + interval;
+        
       }
     }
 
   }
 }
 ```
+
+
 Server Code
 ```
 var express = require('express'); // web server application
@@ -164,6 +168,8 @@ serial.pipe(parser);
 parser.on('data', function(data) { // on data from the arduino
   if(data=='rst'){  // if its the 'rst' string call reset
     io.emit('reset');
+  }else if (data == 'cch') {  // if its the 'clr' string call color
+    io.emit('changecolor');
   }else{ // any other data we try to forward by spliting it
     var transmitData = [data.split(',')[0],data.split(',')[1]];
     io.emit('new-pos', transmitData);
@@ -184,6 +190,7 @@ io.on('connect', function(socket) {
     console.log('user disconnected');
   });
 });
+
 ```
 Client Code 
 ```
