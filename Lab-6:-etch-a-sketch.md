@@ -248,4 +248,4 @@ var firstMessage=true;    // What the first message, to start on the first value
 # Part C
 <a href="https://drive.google.com/file/d/1W1gts6dqL2_ZoWvhk6N2eekEtN1w9Dcp/view?usp=sharing">Circuit</a>
 
-I can run the etch-a-sketch briefly, but then it becomes unresponsive and I receive this error, which I have not been able to debug. UnhandledPromiseRejectionWarning: Error: Error: No such file or directory, cannot open /dev/ttyUSB0. 
+I can run the etch-a-sketch briefly, but then it becomes unresponsive and I receive this error, which I have not been able to debug. UnhandledPromiseRejectionWarning: Error: Error: No such file or directory, cannot open /dev/ttyUSB0. Not sure if this has been related to the multiple problems I've faced - malfunctioning Pi, smoking Arduino, etc.
